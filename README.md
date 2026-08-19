@@ -1,3 +1,5 @@
+
+
 # steampipe-scheduled-job-runner
 Run scheduled Steampipe benchmark checks securely and inexpensively on AWS using ECS Fargate. We use AWS Copilot to define Step Functions and AWS ECS Fargate scheduled jobs to run steampipe checks in docker. Steampipe benchmarks and controls are retrieved at run-time from a git respository to support a [GitOps workflow](https://about.gitlab.com/topics/gitops/)
 
@@ -152,7 +154,7 @@ STEAMPIPE_PLUGIN_CONFIG_CSV='connection "csv" {\n
 
 ### Adding CoPilot Addon to configure S3 bucket
 
-A Cloudformation stack is defined in the steampipe_daily/addons/scheduled-job-reports.yml file to provision an S3 bucket to write output files to and appropriate permissions.
+A Cloudformation stack is defined in the steampipe_daily/copilot/steampipe-daily/addons/scheduled-job-reports.yml file to provision an S3 bucket to write output files to and appropriate permissions.
 
 ### Deploy your environment.
 
@@ -188,4 +190,3 @@ copilot app delete job-runner
 2) Determine how to escaping characters in multiline steampipe configuration files using copilot secret init (workaround is to use the AWS console UI to configure these)
 3) Fargate spot instances could be used to further reduce run costs
 4) Documentation requires improvement
-
